@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitX - Fitness App</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+:root{
+    --bg:#0a0f1f;
+    --card:rgba(255,255,255,0.08);
+    --text:#ffffff;
+    --secondary:#b8b8b8;
+    --primary:#7c4dff;
+    --accent:#00d4ff;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    width:450px;
+    height:450px;
+    background:radial-gradient(circle,var(--primary),transparent 70%);
+    top:-150px;
+    left:-150px;
+    opacity:0.25;
+    z-index:-1;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:400px;
+    height:400px;
+    background:radial-gradient(circle,var(--accent),transparent 70%);
+    bottom:-150px;
+    right:-150px;
+    opacity:0.2;
+    z-index:-1;
+}
+
+section{
+    padding:100px 10%;
+}
+
+h1,h2,h3{
+    line-height:1.2;
+}
+
+p{
+    color:var(--secondary);
+    line-height:1.8;
+}
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    z-index:1000;
+    backdrop-filter:blur(15px);
+    background:rgba(0,0,0,0.2);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 10%;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    background:linear-gradient(135deg,var(--accent),var(--primary));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:35px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+    color:var(--accent);
+}
+
+.hamburger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    cursor:pointer;
+}
+
+.hamburger span{
+    width:26px;
+    height:3px;
+    background:white;
+    border-radius:10px;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:60px;
+}
+
+.hero-content{
+    flex:1;
+}
+
+.hero h1{
+    font-size:70px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    margin-bottom:35px;
+    max-width:550px;
+}
+
+.hero-image{
+    flex:1;
+    display:flex;
+    justify-content:center;
+}
+
+.hero-image img{
+    width:100%;
+    max-width:500px;
+    border-radius:30px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.4);
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 34px;
+    border-radius:50px;
+    background:linear-gradient(135deg,var(--primary),var(--accent));
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 30px rgba(0,212,255,0.3);
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:var(--card);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    border-radius:24px;
+    padding:35px;
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.35);
+}
+
+.icon{
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+.workout-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:18px;
+    margin-bottom:20px;
+}
+
+.bmi-wrapper{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+}
+
+.bmi-box input{
+    width:100%;
+    padding:15px;
+    margin-bottom:18px;
+    border:none;
+    border-radius:12px;
+    background:#111827;
+    color:white;
+    outline:none;
+}
+
+#result{
+    margin-top:20px;
+    font-size:22px;
+    color:var(--accent);
+    font-weight:bold;
+}
+
+.price{
+    font-size:45px;
+    margin:20px 0;
+    color:var(--accent);
+}
+
+.price-card{
+    text-align:center;
+}
+
+.price-card ul{
+    list-style:none;
+    margin-bottom:25px;
+}
+
+.price-card ul li{
+    margin:12px 0;
+    color:var(--secondary);
+}
+
+footer{
+    padding:40px 10%;
+    text-align:center;
+    border-top:1px solid rgba(255,255,255,0.08);
+    background:rgba(255,255,255,0.03);
+}
+
+.socials{
+    margin:20px 0;
+}
+
+.socials a{
+    margin:0 12px;
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.socials a:hover{
+    color:var(--accent);
+}
+
+.reveal{
+    opacity:0;
+    transform:translateY(50px);
+    transition:1s;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@media(max-width:900px){
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+        padding-top:120px;
+    }
+
+    .hero h1{
+        font-size:48px;
+    }
+
+    .hero p{
+        margin:auto auto 35px;
+    }
+
+    .bmi-wrapper{
+        grid-template-columns:1fr;
+    }
+
+    .nav-links{
+        position:absolute;
+        top:80px;
+        right:-100%;
+        width:260px;
+        height:100vh;
+        background:#111827;
+        flex-direction:column;
+        padding:40px;
+        transition:0.4s;
+    }
+
+    .nav-links.active{
+        right:0;
+    }
+
+    .hamburger{
+        display:flex;
+    }
+
+}
+
+@media(max-width:500px){
+
+    .hero h1{
+        font-size:36px;
+    }
+
+    .section-title h2{
+        font-size:32px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<nav>
+
+<div class="logo">FitX</div>
+
+<ul class="nav-links">
+<li><a href="#home" class="active">Home</a></li>
+<li><a href="#features">Features</a></li>
+<li><a href="#workouts">Workouts</a></li>
+<li><a href="#pricing">Pricing</a></li>
+<li><a href="#testimonials">Testimonials</a></li>
+</ul>
+
+<div class="hamburger">
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+</nav>
+
+</header>
+
+<section class="hero" id="home">
+
+<div class="hero-content reveal">
+
+<h1>Transform Your Fitness Journey</h1>
+
+<p>
+Track workouts, monitor progress, calculate BMI,
+and achieve your dream physique with FitX.
+</p>
+
+<a href="#pricing" class="btn">Get Started</a>
+
+</div>
+
+<div class="hero-image reveal">
+
+<img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop" alt="Fitness">
+
+</div>
+
+</section>
+
+<section id="features">
+
+<div class="section-title reveal">
+<h2>Features</h2>
+<p>Everything you need in one fitness app</p>
+</div>
+
+<div class="grid">
+
+<div class="card reveal">
+<div class="icon">🏋️</div>
+<h3>Workout Plans</h3>
+<p>Daily workout routines designed for every fitness level.</p>
+</div>
+
+<div class="card reveal">
+<div class="icon">🥗</div>
+<h3>Diet Tracking</h3>
+<p>Track your nutrition and maintain healthy eating habits.</p>
+</div>
+
+<div class="card reveal">
+<div class="icon">📈</div>
+<h3>Progress Monitoring</h3>
+<p>Visualize your growth and stay motivated every day.</p>
+</div>
+
+<div class="card reveal">
+<div class="icon">⚖️</div>
+<h3>BMI Calculator</h3>
+<p>Calculate your Body Mass Index instantly and easily.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="bmi">
+
+<div class="section-title reveal">
+<h2>BMI Calculator</h2>
+<p>Check your health status quickly</p>
+</div>
+
+<div class="bmi-wrapper">
+
+<div class="card bmi-box reveal">
+
+<input type="number" id="height" placeholder="Height in cm">
+<input type="number" id="weight" placeholder="Weight in kg">
+
+<button class="btn" onclick="calculateBMI()">Calculate BMI</button>
+
+<div id="result"></div>
+
+</div>
+
+<div class="card reveal">
+
+<h3 style="margin-bottom:20px;">Why BMI Matters?</h3>
+
+<p>
+BMI helps you understand whether your body weight is healthy
+according to your height and can guide your fitness journey.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="workouts">
+
+<div class="section-title reveal">
+<h2>Popular Workouts</h2>
+<p>Choose your favorite training style</p>
+</div>
+
+<div class="grid">
+
+<div class="card workout-card reveal">
+
+<img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1200&auto=format&fit=crop" alt="Workout">
+
+<h3>Strength Training</h3>
+
+<p>Build strength and muscle with effective resistance workouts.</p>
+
+</div>
+
+<div class="card workout-card reveal">
+
+<img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1200&auto=format&fit=crop" alt="Cardio">
+
+<h3>Cardio Fitness</h3>
+
+<p>Boost endurance and improve cardiovascular health.</p>
+
+</div>
+
+<div class="card workout-card reveal">
+
+<img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=1200&auto=format&fit=crop" alt="Yoga">
+
+<h3>Yoga & Flexibility</h3>
+
+<p>Improve flexibility, balance, and mindfulness naturally.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="pricing">
+
+<div class="section-title reveal">
+<h2>Pricing Plans</h2>
+<p>Choose the perfect plan for your goals</p>
+</div>
+
+<div class="grid">
+
+<div class="card price-card reveal">
+
+<h3>Basic</h3>
+
+<div class="price">$9</div>
+
+<ul>
+<li>Workout Plans</li>
+<li>Basic Tracking</li>
+<li>Email Support</li>
+</ul>
+
+<a href="#" class="btn">Choose Plan</a>
+
+</div>
+
+<div class="card price-card reveal">
+
+<h3>Pro</h3>
+
+<div class="price">$29</div>
+
+<ul>
+<li>Advanced Workouts</li>
+<li>Diet Tracking</li>
+<li>Priority Support</li>
+</ul>
+
+<a href="#" class="btn">Choose Plan</a>
+
+</div>
+
+<div class="card price-card reveal">
+
+<h3>Elite</h3>
+
+<div class="price">$59</div>
+
+<ul>
+<li>Personal Coaching</li>
+<li>Premium Features</li>
+<li>24/7 Support</li>
+</ul>
+
+<a href="#" class="btn">Choose Plan</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="testimonials">
+
+<div class="section-title reveal">
+<h2>Testimonials</h2>
+<p>What our users say</p>
+</div>
+
+<div class="grid">
+
+<div class="card reveal">
+<h3>⭐ Sarah Johnson</h3>
+<p>
+“FitX completely changed my lifestyle.
+The workouts are simple and highly effective.”
+</p>
+</div>
+
+<div class="card reveal">
+<h3>⭐ Michael Lee</h3>
+<p>
+“The BMI calculator and progress tracking features
+helped me stay consistent every day.”
+</p>
+</div>
+
+<div class="card reveal">
+<h3>⭐ Emily Carter</h3>
+<p>
+“A clean design with amazing features.
+Highly recommended for fitness lovers.”
+</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2>FitX</h2>
+
+<div class="socials">
+<a href="#">Instagram</a>
+<a href="#">Facebook</a>
+<a href="#">Twitter</a>
+<a href="#">YouTube</a>
+</div>
+
+<p>Email: support@fitx.com</p>
+<p>Phone: +91 9876543210</p>
+
+<p style="margin-top:15px;">
+© 2026 FitX. All rights reserved.
+</p>
+
+</footer>
+
+<script>
+
+const hamburger = document.querySelector('.hamburger');
+const navLinks = document.querySelector('.nav-links');
+
+hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+});
+
+function calculateBMI(){
+
+    const height = document.getElementById('height').value;
+    const weight = document.getElementById('weight').value;
+    const result = document.getElementById('result');
+
+    if(height === '' || weight === ''){
+        result.innerHTML = 'Please enter valid values.';
+        return;
+    }
+
+    const bmi = (weight / ((height / 100) * (height / 100))).toFixed(1);
+
+    let category = '';
+
+    if(bmi < 18.5){
+        category = 'Underweight';
+    }else if(bmi < 25){
+        category = 'Normal';
+    }else if(bmi < 30){
+        category = 'Overweight';
+    }else{
+        category = 'Obese';
+    }
+
+    result.innerHTML = `Your BMI is ${bmi} (${category})`;
+
+}
+
+const reveals = document.querySelectorAll('.reveal');
+
+function revealElements(){
+
+    reveals.forEach(element => {
+
+        const windowHeight = window.innerHeight;
+        const revealTop = element.getBoundingClientRect().top;
+
+        if(revealTop < windowHeight - 100){
+            element.classList.add('active');
+        }
+
+    });
+
+}
+
+window.addEventListener('scroll', revealElements);
+
+revealElements();
+
+const sections = document.querySelectorAll("section");
+const navItems = document.querySelectorAll(".nav-links a");
+
+window.addEventListener("scroll", () => {
+
+    let current = "";
+
+    sections.forEach(section => {
+
+        const sectionTop = section.offsetTop - 150;
+
+        if(pageYOffset >= sectionTop){
+            current = section.getAttribute("id");
+        }
+
+    });
+
+    navItems.forEach(link => {
+
+        link.classList.remove("active");
+
+        if(link.getAttribute("href").includes(current)){
+            link.classList.add("active");
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
